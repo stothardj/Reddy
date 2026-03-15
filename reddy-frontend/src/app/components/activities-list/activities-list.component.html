@@ -1,0 +1,79 @@
+<div class="page">
+  <header class="site-header">
+    <div class="header-content">
+      <h1>🧒 Toddler Activities</h1>
+      <p class="subtitle">Family-friendly things to do near Palo Alto &amp; the Bay Area</p>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search-row">
+      <input
+        class="search-input"
+        type="text"
+        placeholder="Search activities…"
+        [(ngModel)]="search"
+        (keyup.enter)="onSearch()"
+      />
+      <button class="btn btn-primary" (click)="onSearch()">Search</button>
+      <button
+        class="btn btn-secondary"
+        (click)="collect()"
+        [disabled]="collectLoading"
+      >
+        {{ collectLoading ? 'Fetching…' : '↻ Refresh from RedNote' }}
+      </button>
+    </div>
+
+    <div class="tag-row">
+      <span class="tag-label">Filter:</span>
+      <button
+        *ngFor="let tag of allTags"
+        class="tag"
+        [class.active]="selectedTag === tag"
+        (click)="selectTag(tag)"
+      >{{ tag }}</button>
+    </div>
+
+    <p class="collect-status" *ngIf="collectStatus">{{ collectStatus }}</p>
+  </div>
+
+  <div class="loading" *ngIf="loading">Loading…</div>
+  <div class="error" *ngIf="error">{{ error }}</div>
+
+  <div class="empty" *ngIf="!loading && !error && activities.length === 0">
+    <p>No activities found.</p>
+    <p>Click <strong>↻ Refresh from RedNote</strong> to fetch the latest activities.</p>
+  </div>
+
+  <div class="grid" *ngIf="!loading && activities.length > 0">
+    <a
+      *ngFor="let a of activities"
+      class="card"
+      [routerLink]="['/activities', a.id]"
+    >
+      <div class="card-image" *ngIf="a.image_url">
+        <img [src]="a.image_url" [alt]="a.title" loading="lazy" />
+      </div>
+      <div class="card-image card-image--placeholder" *ngIf="!a.image_url">
+        <span>🏞️</span>
+      </div>
+
+      <div class="card-body">
+        <h2 class="card-title">{{ a.title }}</h2>
+        <p class="card-desc">{{ a.description | slice:0:140 }}{{ a.description.length > 140 ? '…' : '' }}</p>
+
+        <div class="card-meta">
+          <span class="meta-item" *ngIf="a.location">📍 {{ a.location }}</span>
+          <span class="meta-item">👶 {{ ageRange(a) }}</span>
+        </div>
+
+        <div class="card-tags">
+          <span class="tag" *ngFor="let t of a.tags">{{ t }}</span>
+        </div>
+
+        <p class="card-date">Collected {{ formatDate(a.collected_at) }}</p>
+      </div>
+    </a>
+  </div>
+</div>

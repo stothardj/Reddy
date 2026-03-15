@@ -1,0 +1,43 @@
+<div class="page">
+  <a class="back-link" routerLink="/">← Back to activities</a>
+
+  <div class="loading" *ngIf="loading">Loading…</div>
+  <div class="error" *ngIf="error">{{ error }}</div>
+
+  <article class="detail" *ngIf="activity">
+    <img
+      *ngIf="activity.image_url"
+      class="hero-image"
+      [src]="activity.image_url"
+      [alt]="activity.title"
+    />
+
+    <div class="detail-body">
+      <h1 class="detail-title">{{ activity.title }}</h1>
+
+      <div class="meta-row">
+        <span class="meta-chip" *ngIf="activity.location">📍 {{ activity.location }}</span>
+        <span class="meta-chip">👶 {{ ageRange(activity) }}</span>
+        <span class="meta-chip">📅 {{ formatDate(activity.collected_at) }}</span>
+      </div>
+
+      <div class="tags">
+        <span class="tag" *ngFor="let t of activity.tags">{{ t }}</span>
+      </div>
+
+      <div class="description">
+        <p>{{ activity.description }}</p>
+      </div>
+
+      <a
+        *ngIf="activity.source_url"
+        class="source-link"
+        [href]="activity.source_url"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View on RedNote →
+      </a>
+    </div>
+  </article>
+</div>

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go build:*)",
+      "Bash(go mod:*)",
+      "Bash(cd /home/lain/Play/Reddy && ng new reddy-frontend --routing --style=css --skip-git --skip-tests --standalone 2>&1)",
+      "Bash(ng version:*)",
+      "Bash(ng build:*)",
+      "Bash(which rednote-mcp:*)"
+    ]
+  }
+}
